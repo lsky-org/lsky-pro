@@ -15,8 +15,7 @@
 [官网](https://www.lsky.pro) &middot;
 [文档](https://docs.lsky.pro) &middot;
 [社区](https://github.com/lsky-org/lsky-pro/discussions) &middot;
-[演示](https://pic.vv1234.cn) &middot;
-[Telegram 群组](https://t.me/lsky_pro)
+[演示](https://pic.vv1234.cn)
 
 > [!WARNING]
 > 开源版本已停止维护，不再进行新特性更新和 bug 修复。
