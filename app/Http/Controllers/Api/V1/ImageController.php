@@ -58,10 +58,15 @@ class ImageController extends Controller
 
     public function images(Request $request): Response
     {
+        $validated = $request->validate([
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ]);
+
         /** @var User $user */
         $user = Auth::user();
 
-        $images = $user->images()->filter($request)->paginate(40)->withQueryString();
+        $perPage = (int) ($validated['per_page'] ?? 40);
+        $images = $user->images()->filter($request)->paginate($perPage)->withQueryString();
         $images->getCollection()->each(function (Image $image) {
             $image->human_date = $image->created_at->diffForHumans();
             $image->date = $image->created_at->format('Y-m-d H:i:s');
